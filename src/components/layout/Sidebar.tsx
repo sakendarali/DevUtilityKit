@@ -73,9 +73,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
         {/* Brand Header */}
         <div className="h-16 flex items-center justify-between px-5 border-b border-zinc-200 dark:border-zinc-800">
           <NavLink to="/" onClick={onCloseMobile} className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
-              <span className="font-mono font-black text-lg tracking-tighter">D/</span>
-            </div>
+            <img
+              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              alt="DevUtilityKit"
+              className="w-9 h-9 rounded-xl shadow-md shadow-indigo-500/20"
+            />
             <div>
               <span className="font-bold text-base tracking-tight text-zinc-900 dark:text-white">
                 DevUtility<span className="text-indigo-600 dark:text-indigo-400">Kit</span>
