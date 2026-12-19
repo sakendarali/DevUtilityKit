@@ -56,6 +56,69 @@ DevUtilityKit is an open-source, privacy-focused developer utility workspace bui
 
 ---
 
+## 🛠️ Architecture & Project Structure
+
+DevUtilityKit follows a modular, client-side architecture where UI components, routing, state management, and pure transformation logic are cleanly separated. Each developer utility lives in its own folder under `src/tools/`, while reusable processing helpers reside in `src/utils/` and are unit-tested independently with Vitest.
+
+### High-Level Flow
+
+- **Providers (`src/context/`)**: `App.tsx` wraps the app in `ThemeProvider`, `FavoritesProvider`, `HistoryProvider`, and `ToastProvider`.
+- **Routing & Layout (`src/App.tsx`, `src/components/layout/`)**: React Router renders main views and all 21 tool routes inside a shared `AppLayout` (sidebar, top navbar, and global `Ctrl+K` / `Cmd+K` search modal).
+- **Metadata Registry (`src/data/`)**: `categories.ts` and `tools.ts` define categories, icons, descriptions, skill levels, and navigation metadata used across the dashboard, search, and sidebar.
+- **Tool Wrapper (`src/pages/ToolWrapperPage.tsx`)**: Wraps each utility with a consistent header, favorite toggle, recently-used tracking, and optional security notices.
+- **Pure Utilities (`src/utils/`)**: Framework-agnostic TypeScript modules (including Web Crypto API helpers) that power the tools and enable isolated unit testing.
+
+### Directory Layout
+
+```text
+DevUtilityKit/
+├── .github/workflows/deploy-gh-pages.yml   # GitHub Pages CI/CD deployment
+├── public/                                 # Static public assets
+├── src/
+│   ├── components/
+│   │   ├── common/                         # Reusable UI primitives (Badge, CodeEditor, CopyButton, Icon, ToastContainer, ToolHeader)
+│   │   ├── dashboard/                      # Dashboard widgets (StatCard, ToolCard)
+│   │   └── layout/                         # App shell (AppLayout, Sidebar, TopNavbar, GlobalSearchModal)
+│   ├── context/                            # React Context providers (Theme, Favorites, History, Toast)
+│   ├── data/                               # Tool & category registries (categories.ts, tools.ts)
+│   ├── pages/                              # Route-level pages (Dashboard, AllTools, Category, Favorites, Recent, Settings, About, ToolWrapper)
+│   ├── tools/                              # 21 self-contained tool UI modules (Beginner, Intermediate, Advanced)
+│   │   ├── api-tester/
+│   │   ├── base64/
+│   │   ├── case-converter/
+│   │   ├── cron-parser/
+│   │   ├── css-formatter/
+│   │   ├── hash-generator/
+│   │   ├── html-encoder/
+│   │   ├── http-headers/
+│   │   ├── json-csv/
+│   │   ├── json-diff/
+│   │   ├── json-formatter/
+│   │   ├── jwt-decoder/
+│   │   ├── markdown-preview/
+│   │   ├── regex-tester/
+│   │   ├── sql-formatter/
+│   │   ├── text-utils/
+│   │   ├── timestamp/
+│   │   ├── url-encoder/
+│   │   ├── url-parser/
+│   │   ├── uuid/
+│   │   └── websocket-tester/
+│   ├── utils/                              # Pure business logic & Web Crypto helpers (15 modules)
+│   ├── types/                              # Shared TypeScript interfaces (tool.ts)
+│   ├── test/                               # Vitest unit tests & setup (11 test suites)
+│   ├── App.tsx                             # Root providers & React Router configuration
+│   ├── main.tsx                            # Application entry point
+│   └── index.css                           # Global Tailwind CSS styles
+├── index.html                              # HTML entry template
+├── netlify.toml                            # Netlify SPA redirect config
+├── vercel.json                             # Vercel rewrite config
+├── vite.config.ts                          # Vite & Vitest configuration
+└── package.json                            # Dependencies & scripts
+```
+
+---
+
 ## Getting Started
 
 ### Prerequisites
